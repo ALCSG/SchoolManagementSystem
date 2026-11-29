@@ -43,6 +43,25 @@ namespace SchoolManagementSystem.Mobile.Views
                 ArchivedLabel.Text = "This student record is archived.";
                 ArchivedLabel.IsVisible = learning.IsArchived;
 
+                var grades = learning.Subjects
+                    .Where(subject => subject.FinalGrade.HasValue)
+                    .Select(subject => subject.FinalGrade!.Value)
+                    .ToList();
+
+                if (grades.Count > 0)
+                {
+                    AverageLabel.Text = grades.Average().ToString("0.0");
+
+                    AverageNoteLabel.Text = grades.Count == 1
+                        ? "Based on 1 graded subject"
+                        : $"Based on {grades.Count} graded subjects";
+                }
+                else
+                {
+                    AverageLabel.Text = "–";
+                    AverageNoteLabel.Text = "No final grades yet";
+                }
+
                 SubjectsLayout.Children.Clear();
 
                 if (learning.Subjects.Count == 0)

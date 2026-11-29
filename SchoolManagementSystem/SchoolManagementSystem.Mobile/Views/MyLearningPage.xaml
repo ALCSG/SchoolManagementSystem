@@ -116,6 +116,32 @@
                                 FontSize="15"
                                 TextColor="#2c3e50" />
 
+                            <BoxView
+    HeightRequest="1"
+    Color="#eaf0f6" />
+
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label
+            Text="Average grade"
+            FontSize="12"
+            TextColor="#526579" />
+
+                                    <Label
+            x:Name="AverageNoteLabel"
+            FontSize="12"
+            TextColor="#526579" />
+                                </VerticalStackLayout>
+
+                                <Label
+        x:Name="AverageLabel"
+        Grid.Column="1"
+        FontSize="26"
+        FontAttributes="Bold"
+        TextColor="#155b91"
+        VerticalOptions="Center" />
+                            </Grid>
+
                             <Label
                                 x:Name="ArchivedLabel"
                                 FontSize="14"
