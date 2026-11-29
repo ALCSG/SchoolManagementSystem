@@ -57,6 +57,7 @@ namespace SchoolManagementSystem.Controllers
             return View(course);
         }
 
+        [Authorize(Roles = AppRoles.Admin)]
         public async Task<IActionResult> Create()
         {
             var model = new CourseViewModel
