@@ -32,6 +32,12 @@ namespace SchoolManagementSystem
             .AddEntityFrameworkStores<DataContext>()
             .AddDefaultTokenProviders();
 
+            builder.Services.ConfigureApplicationCookie(options =>
+            {
+                options.LoginPath = "/Account/Login";
+                options.AccessDeniedPath = "/Error/403";
+            });
+
             var jwtIssuer = builder.Configuration["Jwt:Issuer"];
             var jwtAudience = builder.Configuration["Jwt:Audience"];
             var jwtKey = builder.Configuration["Jwt:Key"];
