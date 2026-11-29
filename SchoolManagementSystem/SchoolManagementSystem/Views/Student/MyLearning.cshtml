@@ -9,6 +9,13 @@
     var enrollments = student.Enrollments
         .OrderBy(e => e.Subject.Name)
         .ToList();
+
+    var grades = enrollments
+        .Where(e => e.FinalGrade.HasValue)
+        .Select(e => (double)e.FinalGrade!.Value)
+        .ToList();
+
+    double? average = grades.Any() ? grades.Average() : null;
 }
 
 <div class="mb-4">
@@ -46,8 +53,24 @@
             </dd>
 
             <dt class="col-sm-3">Absence limit</dt>
-            <dd class="col-sm-9 mb-0">
+            <dd class="col-sm-9">
                 @(maxAbsencePercentage)%
+            </dd>
+
+            <dt class="col-sm-3">Average grade</dt>
+            <dd class="col-sm-9 mb-0">
+                @if (average.HasValue)
+                {
+                    <strong>@average.Value.ToString("0.0")</strong>
+                    <span class="text-muted small">
+                        (based on @grades.Count graded
+                        @(grades.Count == 1 ? "subject" : "subjects"))
+                    </span>
+                }
+                else
+                {
+                    <span class="text-muted">No final grades yet</span>
+                }
             </dd>
         </dl>
     </div>
@@ -142,6 +165,8 @@
 
             <p class="text-muted small mt-3 mb-0">
                 Final grades are shown on a scale of 0 to 20.
+                The average grade is the arithmetic mean of the final
+                grades already recorded.
                 Students whose absence percentage exceeds
                 @(maxAbsencePercentage)% are excluded from the
                 corresponding subject, regardless of their final grade.
