@@ -1,4 +1,20 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var currentController =
+        ViewContext.RouteData.Values["controller"]?.ToString();
+
+    var currentAction =
+        ViewContext.RouteData.Values["action"]?.ToString();
+
+    string Active(string controller, params string[] actions) =>
+        string.Equals(currentController, controller,
+            StringComparison.OrdinalIgnoreCase)
+        && (actions.Length == 0 ||
+            actions.Contains(currentAction, StringComparer.OrdinalIgnoreCase))
+            ? "active"
+            : "";
+}
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -51,7 +67,7 @@
 
                             <ul class="navbar-nav flex-grow-1">
                                 <li class="nav-item">
-                                    <a class="nav-link"
+                                    <a class="nav-link @Active("Home", "Index", "Start")"
                                        asp-area=""
                                        asp-controller="Home"
                                        asp-action="Index">
@@ -63,7 +79,7 @@
                                      User.IsInRole(AppRoles.Employee))
                                 {
                                     <li class="nav-item">
-                                        <a class="nav-link"
+                                        <a class="nav-link @Active("Course")"
                                            asp-controller="Course"
                                            asp-action="Index">
                                             Courses
@@ -71,7 +87,7 @@
                                     </li>
 
                                     <li class="nav-item">
-                                        <a class="nav-link"
+                                        <a class="nav-link @Active("Subject")"
                                            asp-controller="Subject"
                                            asp-action="Index">
                                             Subjects
@@ -79,7 +95,7 @@
                                     </li>
 
                                     <li class="nav-item">
-                                        <a class="nav-link"
+                                        <a class="nav-link @Active("ClassGroup")"
                                            asp-controller="ClassGroup"
                                            asp-action="Index">
                                             Class Groups
@@ -90,7 +106,7 @@
                                 @if (User.IsInRole(AppRoles.Admin))
                                 {
                                     <li class="nav-item">
-                                        <a class="nav-link"
+                                        <a class="nav-link @Active("Dashboard")"
                                            asp-controller="Dashboard"
                                            asp-action="Index">
                                             Dashboard
@@ -98,7 +114,7 @@
                                     </li>
 
                                     <li class="nav-item">
-                                        <a class="nav-link"
+                                        <a class="nav-link @Active("SchoolSettings")"
                                            asp-controller="SchoolSettings"
                                            asp-action="Index">
                                             Settings
@@ -109,7 +125,7 @@
                                 @if (User.IsInRole(AppRoles.Employee))
                                 {
                                     <li class="nav-item">
-                                        <a class="nav-link"
+                                        <a class="nav-link @Active("Student")"
                                            asp-controller="Student"
                                            asp-action="Index">
                                             Students
@@ -117,7 +133,7 @@
                                     </li>
 
                                     <li class="nav-item">
-                                        <a class="nav-link"
+                                        <a class="nav-link @Active("Alert")"
                                            asp-controller="Alert"
                                            asp-action="Create">
                                             Report a problem
@@ -128,7 +144,7 @@
                                 @if (User.IsInRole(AppRoles.Student))
                                 {
                                     <li class="nav-item">
-                                        <a class="nav-link"
+                                        <a class="nav-link @Active("Student", "MyLearning")"
                                            asp-controller="Student"
                                            asp-action="MyLearning">
                                             My Learning
@@ -140,7 +156,7 @@
                                      !User.IsInRole(AppRoles.Employee))
                                 {
                                     <li class="nav-item">
-                                        <a class="nav-link"
+                                        <a class="nav-link @Active("Course", "Catalog", "PublicDetails")"
                                            asp-controller="Course"
                                            asp-action="Catalog">
                                             Courses
@@ -148,7 +164,7 @@
                                     </li>
 
                                     <li class="nav-item">
-                                        <a class="nav-link"
+                                        <a class="nav-link @Active("ClassGroup", "Catalog", "PublicDetails")"
                                            asp-controller="ClassGroup"
                                            asp-action="Catalog">
                                             Class Groups
@@ -204,6 +220,33 @@
                             aria-label="Close">
                     </button>
                 </div>
+            }
+
+            @if (ViewData["Breadcrumbs"] is List<(string Text, string? Url)> crumbs)
+            {
+                <nav aria-label="breadcrumb" class="mb-3">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item">
+                            <a asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+
+                        @for (var i = 0; i < crumbs.Count; i++)
+                        {
+                            if (i < crumbs.Count - 1 && crumbs[i].Url != null)
+                            {
+                                <li class="breadcrumb-item">
+                                    <a href="@crumbs[i].Url">@crumbs[i].Text</a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    @crumbs[i].Text
+                                </li>
+                            }
+                        }
+                    </ol>
+                </nav>
             }
 
             @RenderBody()

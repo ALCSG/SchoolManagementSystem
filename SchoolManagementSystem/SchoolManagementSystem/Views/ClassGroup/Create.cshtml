@@ -2,6 +2,12 @@
 
 @{
     ViewData["Title"] = "Create Class Group";
+
+    ViewData["Breadcrumbs"] = new List<(string Text, string? Url)>
+    {
+        ("Class Groups", Url.Action("Index", "ClassGroup")),
+        ("Create Class Group", null)
+    };
 }
 
 <h1>Create Class Group</h1>

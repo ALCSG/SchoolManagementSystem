@@ -15,6 +15,20 @@
     color: white;
 }
 
+    #mainAppBar .nav-link {
+        border-bottom: 2px solid transparent;
+        transition: border-color 0.15s ease;
+    }
+
+        #mainAppBar .nav-link:hover {
+            border-bottom-color: rgba(255, 255, 255, 0.5);
+        }
+
+        #mainAppBar .nav-link.active {
+            font-weight: 600;
+            border-bottom-color: #fff;
+        }
+
     #mainAppBar .appbar-heading {
         flex-grow: 1;
         display: flex;
@@ -226,5 +240,23 @@ body {
     background-color: #e9ecef;
     color: #17365d;
     font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.breadcrumb {
+    font-size: 0.9rem;
+}
+
+.breadcrumb-item a {
+    color: #155b91;
+    text-decoration: none;
+}
+
+    .breadcrumb-item a:hover {
+        text-decoration: underline;
+    }
+
+.breadcrumb-item.active {
+    color: #163550;
     font-weight: 600;
 }

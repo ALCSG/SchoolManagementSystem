@@ -2,6 +2,15 @@
 
 @{
     ViewData["Title"] = "Edit Student";
+
+    var studentName = $"{Model.FirstName} {Model.LastName}";
+
+    ViewData["Breadcrumbs"] = new List<(string Text, string? Url)>
+    {
+        ("Students", Url.Action("Index", "Student")),
+        (studentName, Url.Action("Details", "Student", new { id = Model.StudentId })),
+        ("Edit student", null)
+    };
 }
 
 <h1>Edit Student</h1>

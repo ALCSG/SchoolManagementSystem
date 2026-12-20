@@ -4,6 +4,12 @@
 @{
     ViewData["Title"] = "Grades & Absences";
 
+    ViewData["Breadcrumbs"] = new List<(string Text, string? Url)>
+    {
+        ("Class Groups", Url.Action("Index", "ClassGroup")),
+        ("Grades & Absences", null)
+    };
+
     var classGroup = Model.ClassGroup;
     var maxAbsencePercentage = Model.MaxAbsencePercentage;
 

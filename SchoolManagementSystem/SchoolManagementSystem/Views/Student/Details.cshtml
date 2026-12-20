@@ -4,6 +4,12 @@
 @{
     ViewData["Title"] = "Student Details";
 
+    ViewData["Breadcrumbs"] = new List<(string Text, string? Url)>
+    {
+        ("Students", Url.Action("Index", "Student")),
+        ("Details", null)
+    };
+
     var student = Model.Student;
     var maxAbsencePercentage = Model.MaxAbsencePercentage;
     var isEmployee = User.IsInRole(AppRoles.Employee);

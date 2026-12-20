@@ -2,6 +2,12 @@
 
 @{
     ViewData["Title"] = "Delete Class Group";
+
+    ViewData["Breadcrumbs"] = new List<(string Text, string? Url)>
+    {
+        ("Class Groups", Url.Action("Index", "ClassGroup")),
+        ("Delete Class Group", null)
+    };
 }
 
 <h1>Delete Class Group</h1>

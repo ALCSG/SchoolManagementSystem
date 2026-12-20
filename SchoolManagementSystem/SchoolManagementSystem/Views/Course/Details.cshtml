@@ -2,6 +2,12 @@
 
 @{
     ViewData["Title"] = "Course Details";
+
+    ViewData["Breadcrumbs"] = new List<(string Text, string? Url)>
+    {
+        ("Courses", Url.Action("Index", "Course")),
+        ("Details", null)
+    };
 }
 
 <h1>Course Details</h1>

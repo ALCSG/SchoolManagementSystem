@@ -2,6 +2,15 @@
 
 @{
     ViewData["Title"] = "Delete Enrollment";
+
+    var studentName = $"{Model.Student.FirstName} {Model.Student.LastName}";
+
+    ViewData["Breadcrumbs"] = new List<(string Text, string? Url)>
+    {
+        ("Students", Url.Action("Index", "Student")),
+        (studentName, Url.Action("Details", "Student", new { id = Model.StudentId })),
+        ("Delete enrollment", null)
+    };
 }
 
 <h1>Delete Enrollment</h1>

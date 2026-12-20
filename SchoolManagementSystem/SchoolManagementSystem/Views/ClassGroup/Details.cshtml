@@ -3,6 +3,12 @@
 @{
     ViewData["Title"] = "Class Group Details";
 
+    ViewData["Breadcrumbs"] = new List<(string Text, string? Url)>
+    {
+        ("Class Groups", Url.Action("Index", "ClassGroup")),
+        ("Details", null)
+    };
+
     var activeStudents = Model.Students
         .Where(s => !s.IsArchived)
         .OrderBy(s => s.FirstName)

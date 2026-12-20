@@ -2,6 +2,16 @@
 
 @{
     ViewData["Title"] = "School Settings";
+
+    ViewData["Breadcrumbs"] = new List<(string Text, string? Url)>
+    {
+        ("Dashboard", Url.Action("Index", "Dashboard")),
+        ("School Settings", null)
+    };
+}
+
+@{
+    ViewData["Title"] = "School Settings";
 }
 
 <div class="d-flex flex-wrap justify-content-between
